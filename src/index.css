@@ -3,14 +3,25 @@
   --color-bg: #fff8f1;
   --color-surface: #ffffff;
   --color-text: #1d1b2f;
-  --color-muted: #5f5b78;
-  --color-border: #ece3f5;
-  --color-coral: #e8523f;
-  --color-purple: #6a4cf0;
-  --color-mint: #12876c;
-  --color-mint-bg: #dcf7ef;
-  --color-coral-bg: #ffe4de;
-  --shadow: 0 10px 30px rgba(60, 40, 120, 0.08);
+  --color-muted: #5b6478;
+  --color-border: #e7dfd5;
+
+  /* Blue: headings, links and details (competence) */
+  --color-primary: #1d4ed8;
+  --color-tag-bg: #dbeafe;
+  --color-tag-text: #1e40af;
+
+  /* Orange: ONLY for contact calls to action */
+  --color-cta: #c2410c;
+  --color-cta-text: #ffffff;
+
+  /* Status colors */
+  --color-success: #0f766e;
+  --color-success-bg: #dcf7ef;
+  --color-error: #b91c1c;
+  --color-error-bg: #fee2e2;
+
+  --shadow: 0 10px 30px rgba(29, 41, 80, 0.08);
 
   --font-heading: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
@@ -18,33 +29,42 @@
 }
 
 /* Dark tokens – used when the toggle says dark... */
+/* Keep this block and the media query below in sync */
 :root[data-theme='dark'] {
-  --color-bg: #14142b;
-  --color-surface: #1e1e3c;
-  --color-text: #f3f1ff;
-  --color-muted: #b2adcf;
-  --color-border: #2f2f55;
-  --color-coral: #ff7a66;
-  --color-purple: #a08bff;
-  --color-mint: #4fe0bb;
-  --color-mint-bg: #173b39;
-  --color-coral-bg: #3f2230;
+  --color-bg: #111a2e;
+  --color-surface: #1a2540;
+  --color-text: #e6ecf7;
+  --color-muted: #a9b4cc;
+  --color-border: #2a3756;
+  --color-primary: #7db3ff;
+  --color-tag-bg: #1e2a4a;
+  --color-tag-text: #bfdbfe;
+  --color-cta: #ff8a3d;
+  --color-cta-text: #111a2e;
+  --color-success: #6ee7b7;
+  --color-success-bg: #123a33;
+  --color-error: #dc2626;
+  --color-error-bg: #3b1d24;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 /* ...or when the system is dark and nothing else is chosen */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --color-bg: #14142b;
-    --color-surface: #1e1e3c;
-    --color-text: #f3f1ff;
-    --color-muted: #b2adcf;
-    --color-border: #2f2f55;
-    --color-coral: #ff7a66;
-    --color-purple: #a08bff;
-    --color-mint: #4fe0bb;
-    --color-mint-bg: #173b39;
-    --color-coral-bg: #3f2230;
+    --color-bg: #111a2e;
+    --color-surface: #1a2540;
+    --color-text: #e6ecf7;
+    --color-muted: #a9b4cc;
+    --color-border: #2a3756;
+    --color-primary: #7db3ff;
+    --color-tag-bg: #1e2a4a;
+    --color-tag-text: #bfdbfe;
+    --color-cta: #ff8a3d;
+    --color-cta-text: #111a2e;
+    --color-success: #6ee7b7;
+    --color-success-bg: #123a33;
+    --color-error: #dc2626;
+    --color-error-bg: #3b1d24;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   }
 }
@@ -80,20 +100,13 @@ h3 {
 }
 
 a {
-  color: var(--color-coral);
+  color: var(--color-primary);
 }
 
 .container {
   max-width: 1080px;
   margin: 0 auto;
   padding: 0 1rem;
-}
-
-.gradient-text {
-  background: linear-gradient(90deg, var(--color-coral), var(--color-purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* ===== Header ===== */
@@ -120,7 +133,7 @@ a {
 }
 
 .header__logo-dot {
-  color: var(--color-coral);
+  color: var(--color-primary);
 }
 
 .header__nav {
@@ -157,34 +170,30 @@ a {
 
 .icon-button:hover {
   transform: translateY(-2px);
-  border-color: var(--color-purple);
+  border-color: var(--color-primary);
 }
 
 /* ===== Hero ===== */
+/* Text on the left, photo on the right (stacked on small screens) */
 .hero {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 3rem;
+  align-items: center;
   padding: 6rem 0 5rem;
 }
 
-.hero__blob {
-  position: absolute;
-  z-index: -1;
-  top: 2rem;
-  right: 0;
-  width: 22rem;
-  height: 22rem;
-  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
-  background: linear-gradient(135deg, var(--color-coral), var(--color-purple));
-  opacity: 0.25;
-  filter: blur(30px);
-  animation: blob 12s ease-in-out infinite alternate;
-}
-
-@keyframes blob {
-  to {
-    transform: rotate(40deg) scale(1.1);
-    border-radius: 58% 42% 37% 63% / 56% 59% 41% 44%;
-  }
+.hero__photo {
+  display: block;
+  justify-self: end;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
 }
 
 .hero__badge {
@@ -194,8 +203,8 @@ a {
   margin: 0 0 1.5rem;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  background: var(--color-mint-bg);
-  color: var(--color-mint);
+  background: var(--color-success-bg);
+  color: var(--color-success);
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -204,7 +213,7 @@ a {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--color-mint);
+  background: var(--color-success);
   animation: pulse 2s infinite;
 }
 
@@ -232,7 +241,7 @@ a {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--color-purple);
+  color: var(--color-primary);
 }
 
 .hero__tagline {
@@ -252,6 +261,7 @@ a {
 .button {
   display: inline-block;
   padding: 0.8rem 1.4rem;
+  border: 2px solid transparent;
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
@@ -263,18 +273,16 @@ a {
   box-shadow: var(--shadow);
 }
 
-.button--primary {
-  background: var(--color-coral);
-  color: #fff;
-}
-
-:root[data-theme='dark'] .button--primary {
-  color: #14142b;
+/* Contact calls to action only */
+.button--cta {
+  background: var(--color-cta);
+  border-color: var(--color-cta);
+  color: var(--color-cta-text);
 }
 
 .button--secondary {
-  border: 2px solid var(--color-purple);
-  color: var(--color-purple);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 /* ===== Sections ===== */
@@ -295,7 +303,7 @@ a {
   height: 6px;
   margin-top: 0.35rem;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--color-coral), var(--color-purple));
+  background: var(--color-primary);
 }
 
 .section__intro {
@@ -341,8 +349,8 @@ a {
 .tag {
   padding: 0.2rem 0.75rem;
   border-radius: 999px;
-  background: var(--color-mint-bg);
-  color: var(--color-mint);
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -370,11 +378,11 @@ a {
 
 .project-card:hover {
   transform: translateY(-6px) rotate(-0.4deg);
-  border-color: var(--color-purple);
+  border-color: var(--color-primary);
 }
 
 .project-card--featured {
-  border: 2px solid var(--color-coral);
+  border: 2px solid var(--color-primary);
 }
 
 .project-card__badge {
@@ -383,8 +391,8 @@ a {
   right: 1rem;
   padding: 0.15rem 0.7rem;
   border-radius: 999px;
-  background: var(--color-coral);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-bg);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -434,8 +442,8 @@ a {
 }
 
 .status-message--error {
-  background: var(--color-coral-bg);
-  border-color: var(--color-coral);
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
   color: var(--color-text);
 }
 
@@ -454,13 +462,15 @@ a {
   list-style: none;
 }
 
+/* Every contact card is a call to action, so they all use the CTA color */
 .contact-link {
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: 1.25rem;
   border-radius: var(--radius);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-cta);
   color: var(--color-text);
   text-decoration: none;
   font-weight: 600;
@@ -470,14 +480,24 @@ a {
 
 .contact-link:hover {
   transform: translateY(-4px);
-  border-color: var(--color-coral);
+  box-shadow: var(--shadow);
+}
+
+/* The main contact option (email) is filled */
+.contact-link--filled {
+  background: var(--color-cta);
+  color: var(--color-cta-text);
 }
 
 .contact-link__label {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-purple);
+  color: var(--color-cta);
+}
+
+.contact-link--filled .contact-link__label {
+  color: var(--color-cta-text);
 }
 
 /* ===== Footer ===== */
@@ -496,13 +516,16 @@ a {
   }
 
   .hero {
-    padding: 3.5rem 0 3rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0 3rem;
   }
 
-  .hero__blob {
-    width: 13rem;
-    height: 13rem;
-    right: -1rem; /* same as the page gutter, so no sideways scroll */
+  /* Photo above the text on small screens */
+  .hero__photo {
+    order: -1;
+    justify-self: start;
+    max-width: 16rem;
   }
 
   .about {

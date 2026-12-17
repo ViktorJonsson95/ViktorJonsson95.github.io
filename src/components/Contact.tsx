@@ -11,7 +11,7 @@ export function Contact() {
 
       <ul className="contact__links">
         <li>
-          <a className="contact-link" href={`mailto:${siteConfig.email}`}>
+          <a className="contact-link contact-link--filled" href={`mailto:${siteConfig.email}`}>
             <span className="contact-link__label">{t.contact.email}</span>
             {siteConfig.email}
           </a>
@@ -36,7 +36,7 @@ export function Contact() {
       </ul>
 
       {siteConfig.cvUrl && (
-        <a className="button button--primary" href={siteConfig.cvUrl} download>
+        <a className="button button--cta" href={siteConfig.cvUrl} download>
           {t.contact.cv}
         </a>
       )}

@@ -19,6 +19,8 @@ const en = {
     availability: 'Looking for internship (LIA) and job opportunities',
     viewProjects: 'See my projects',
     contactMe: 'Get in touch',
+    photoAlt:
+      'Viktor Jonsson on a sofa with his laptop, covered in stickers such as a filament spool, a caliper and a multimeter.',
   },
   about: {
     title: 'About me',
@@ -74,6 +76,8 @@ const sv: Dictionary = {
     availability: 'Söker LIA-plats och jobb',
     viewProjects: 'Se mina projekt',
     contactMe: 'Kontakta mig',
+    photoAlt:
+      'Viktor Jonsson i en soffa med sin laptop, täckt av klistermärken som en filamentrulle, ett skjutmått och en multimeter.',
   },
   about: {
     title: 'Om mig',
