@@ -1,10 +1,10 @@
 /* ===== Design tokens ===== */
 :root {
-  --color-bg: #fff8f1;
+  --color-bg: #f5f8fc;
   --color-surface: #ffffff;
   --color-text: #1d1b2f;
   --color-muted: #5b6478;
-  --color-border: #e7dfd5;
+  --color-border: #dbe4f0;
 
   /* Blue: headings, links and details (competence) */
   --color-primary: #1d4ed8;
