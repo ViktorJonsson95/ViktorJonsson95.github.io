@@ -28,8 +28,7 @@
   --radius: 18px;
 }
 
-/* Dark tokens – used when the toggle says dark... */
-/* Keep this block and the media query below in sync */
+/* Dark tokens – only used when the visitor picks dark mode with the toggle */
 :root[data-theme='dark'] {
   --color-bg: #111a2e;
   --color-surface: #1a2540;
@@ -46,27 +45,6 @@
   --color-error: #dc2626;
   --color-error-bg: #3b1d24;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-/* ...or when the system is dark and nothing else is chosen */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --color-bg: #111a2e;
-    --color-surface: #1a2540;
-    --color-text: #e6ecf7;
-    --color-muted: #a9b4cc;
-    --color-border: #2a3756;
-    --color-primary: #7db3ff;
-    --color-tag-bg: #1e2a4a;
-    --color-tag-text: #bfdbfe;
-    --color-cta: #ff8a3d;
-    --color-cta-text: #111a2e;
-    --color-success: #6ee7b7;
-    --color-success-bg: #123a33;
-    --color-error: #dc2626;
-    --color-error-bg: #3b1d24;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  }
 }
 
 /* ===== Base ===== */

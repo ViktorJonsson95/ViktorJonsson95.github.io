@@ -4,6 +4,8 @@ export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'portfolio-theme'
 
+// Light mode is the default. Dark mode is only used if the visitor
+// has chosen it with the toggle before (saved in localStorage).
 function getInitialTheme(): Theme {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
@@ -11,9 +13,7 @@ function getInitialTheme(): Theme {
   } catch {
     // Ignore storage errors
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light'
+  return 'light'
 }
 
 // The theme is applied as data-theme on <html>, which the CSS reads
