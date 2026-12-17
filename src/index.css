@@ -136,19 +136,32 @@ a {
   color: var(--color-primary);
 }
 
-.header__nav {
+/* ===== Tabs in the header ===== */
+.header__tabs {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
-.header__nav a {
+.header__tab {
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
   color: var(--color-muted);
+  font-weight: 600;
   text-decoration: none;
-  font-weight: 500;
 }
 
-.header__nav a:hover {
+.header__tab:hover {
   color: var(--color-text);
+}
+
+/* The tab for the page you are on */
+.header__tab[aria-current='page'] {
+  background: var(--color-primary);
+  color: var(--color-bg);
 }
 
 .header__actions {
@@ -321,6 +334,15 @@ a {
 
 .about__text p:first-child {
   margin-top: 0;
+}
+
+.about__cv-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.about__cv-link:hover {
+  text-decoration: underline;
 }
 
 .tech-stack {
@@ -500,6 +522,129 @@ a {
   color: var(--color-cta-text);
 }
 
+/* ===== Timeline (CV) ===== */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 1.75rem 1.75rem;
+  border-left: 2px solid var(--color-border);
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Dot on the line */
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: -0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+}
+
+.timeline__years {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.timeline__org {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.timeline__role {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+.timeline__text {
+  margin: 0.25rem 0 0;
+  max-width: 40rem;
+  color: var(--color-muted);
+}
+
+/* ===== CV ===== */
+.cv__header {
+  max-width: 44rem;
+  margin-bottom: 2.5rem;
+}
+
+.cv__name {
+  font-size: clamp(2.2rem, 6vw, 3.25rem);
+}
+
+.cv__profile {
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
+
+/* Timelines on the left, skills and merits stacked on the right */
+.cv__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'main skills'
+    'main merits';
+  gap: 1.25rem 2.5rem;
+  align-items: start;
+}
+
+.cv__main {
+  grid-area: main;
+}
+
+.cv__skills {
+  grid-area: skills;
+}
+
+.cv__merits {
+  grid-area: merits;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cv__heading {
+  font-size: 1.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.cv__main .timeline {
+  margin-bottom: 2.5rem;
+}
+
+/* The dots sit on a card here, so match the card instead of the page */
+.cv__merits .timeline__item::before {
+  background: var(--color-surface);
+}
+
+.cv__subheading {
+  margin-top: 1.5rem;
+}
+
+.cv__plain-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.cv__references {
+  margin: 0;
+  color: var(--color-muted);
+}
+
 /* ===== Footer ===== */
 .footer {
   padding: 2rem 1rem;
@@ -511,8 +656,12 @@ a {
 
 /* ===== Small screens ===== */
 @media (max-width: 720px) {
-  .header__nav {
-    display: none;
+  .header {
+    gap: 0.5rem;
+  }
+
+  .header__tab {
+    padding: 0.35rem 0.75rem;
   }
 
   .hero {
@@ -530,6 +679,17 @@ a {
 
   .about {
     grid-template-columns: 1fr;
+  }
+
+  /* One column, with skills above the timelines */
+  .cv__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      'skills'
+      'main'
+      'merits';
+    gap: 2rem;
   }
 }
 

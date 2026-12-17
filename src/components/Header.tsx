@@ -1,8 +1,13 @@
 import { siteConfig } from '../config'
+import type { Page } from '../hooks/usePage'
 import { useTheme } from '../hooks/useTheme'
 import { useLanguage } from '../i18n/useLanguage'
 
-export function Header() {
+interface HeaderProps {
+  page: Page
+}
+
+export function Header({ page }: HeaderProps) {
   const { language, setLanguage, t } = useLanguage()
   const { theme, toggleTheme } = useTheme()
 
@@ -13,10 +18,18 @@ export function Header() {
         <span className="header__logo-dot">.</span>
       </a>
 
-      <nav className="header__nav" aria-label="Main">
-        <a href="#about">{t.nav.about}</a>
-        <a href="#projects">{t.nav.projects}</a>
-        <a href="#contact">{t.nav.contact}</a>
+      {/* Links, not ARIA tabs: each one switches the whole page */}
+      <nav className="header__tabs" aria-label={t.nav.label}>
+        <a
+          href="#top"
+          className="header__tab"
+          aria-current={page === 'portfolio' ? 'page' : undefined}
+        >
+          {t.nav.portfolio}
+        </a>
+        <a href="#cv" className="header__tab" aria-current={page === 'cv' ? 'page' : undefined}>
+          {t.nav.cv}
+        </a>
       </nav>
 
       <div className="header__actions">

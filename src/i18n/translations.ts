@@ -3,9 +3,9 @@
 
 const en = {
   nav: {
-    about: 'About',
-    projects: 'Projects',
-    contact: 'Contact',
+    label: 'Main',
+    portfolio: 'Portfolio',
+    cv: 'CV',
   },
   header: {
     switchLanguage: 'Byt till svenska',
@@ -25,10 +25,9 @@ const en = {
   about: {
     title: 'About me',
     paragraphs: [
-      "I'm a fullstack developer in training, studying at a Swedish vocational college (YH). I like building things that people actually use – internal tools, Slack bots and a VS Code extension that explains syntax on hover.",
-      "On the backend I've mostly worked with Node.js and Express and I'm currently learning NestJS. On the frontend I'm at home with React and TypeScript.",
-      'Outside of code I enjoy tinkering with hardware, like a Raspberry Pi that keeps score in Wii golf.',
+      "I'm a computer engineer, now studying to become a fullstack developer at Jensens Yrkeshögskola. Today I mostly build with React, TypeScript and Node.js, and I'm happiest in projects where software meets hardware.",
     ],
+    cvLink: 'See my CV',
     stackTitle: 'Tech I work with',
   },
   projects: {
@@ -60,9 +59,9 @@ export type Dictionary = typeof en
 
 const sv: Dictionary = {
   nav: {
-    about: 'Om mig',
-    projects: 'Projekt',
-    contact: 'Kontakt',
+    label: 'Huvudmeny',
+    portfolio: 'Portfolio',
+    cv: 'CV',
   },
   header: {
     switchLanguage: 'Switch to English',
@@ -82,10 +81,9 @@ const sv: Dictionary = {
   about: {
     title: 'Om mig',
     paragraphs: [
-      'Jag utbildar mig till fullstackutvecklare på YH. Jag gillar att bygga saker som faktiskt används – interna verktyg, Slack-bottar och ett VS Code-tillägg som förklarar syntax när man hovrar över koden.',
-      'På backend-sidan har jag mest jobbat med Node.js och Express och lär mig nu NestJS. På frontend trivs jag med React och TypeScript.',
-      'Utanför kodandet pillar jag gärna med hårdvara, som en Raspberry Pi som håller koll på poängen i Wii-golf.',
+      'Jag är högskoleingenjör i datateknik och läser nu till fullstackutvecklare på Jensens Yrkeshögskola. I dag bygger jag mest med React, TypeScript och Node.js, och jag trivs bäst i projekt där mjukvara möter hårdvara.',
     ],
+    cvLink: 'Se mitt CV',
     stackTitle: 'Tekniker jag jobbar med',
   },
   projects: {

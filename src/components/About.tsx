@@ -12,6 +12,9 @@ export function About() {
           {t.about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+          <a href="#cv" className="about__cv-link">
+            {t.about.cvLink} <span aria-hidden="true">→</span>
+          </a>
         </div>
         <TechStack />
       </div>
