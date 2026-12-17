@@ -17,11 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  # Lints, builds and uploads the site as the "github-pages" artifact
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,10 +27,23 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
+
+  # Publishes the artifact. Kept as its own job so that:
+  # - the artifact has time to show up before deploy-pages looks for it
+  #   (see https://github.com/actions/deploy-pages/issues/451)
+  # - "Re-run failed jobs" only re-runs this job and does not upload a second artifact
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
