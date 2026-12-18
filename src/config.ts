@@ -31,6 +31,5 @@ export const siteConfig = {
     'SQL',
     'NoSQL',
     'Git',
-    'Raspberry Pi',
   ],
 }

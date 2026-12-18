@@ -377,7 +377,7 @@ a {
 }
 
 .project-card:hover {
-  transform: translateY(-6px) rotate(-0.4deg);
+  transform: translateY(-6px);
   border-color: var(--color-primary);
 }
 

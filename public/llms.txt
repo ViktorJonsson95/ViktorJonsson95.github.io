@@ -1,0 +1,29 @@
+# Viktor Jonsson
+
+> Fullstack developer in training at Jensens Yrkeshögskola (2025–) with a BSc in Computer Engineering (embedded systems) from Jönköping University. Previously a software developer at Husqvarna Group and a test technician at Kitron. Looking for an internship (LIA) and job opportunities.
+
+The site is a single-page app in Swedish and English with two tabs: Portfolio (public GitHub projects and contact) and CV (https://viktorjonsson95.github.io/#cv). The same facts are summarised below.
+
+### Work experience
+
+- 2022–2025, Kitron AB, Jönköping – Test technician, chemicals officer, solderer. Testing and documentation of medical devices, responsible for chemical handling, soldering circuit boards under a microscope.
+- 2020, Husqvarna Group, Huskvarna – Software developer (via Framtiden AB). Battery software in a team at the Battery Competence Center, and documentation of error codes.
+- 2018, Gilbert Gilbert – Warehouse worker, part-time.
+
+### Education
+
+- 2025–, Jensens Yrkeshögskola – Fullstack developer, 2 years. HTML, CSS, JavaScript, React, UI/UX, SEO, WCAG, Node.js, SQL and NoSQL.
+- 2017–2020, Jönköping University – BSc in Computer Engineering, embedded systems, 180 credits. Software development focused on microcontrollers.
+
+### Skills
+
+JavaScript, TypeScript, React, Node.js, Express, NestJS, HTML, CSS, C++, SQL, NoSQL, Git, Scrum.
+
+Languages: Swedish (native), English (fluent).
+
+## Links
+
+- [Portfolio](https://viktorjonsson95.github.io/): Projects, CV and contact
+- [GitHub](https://github.com/ViktorJonsson95): Public repositories, each with a short description
+- [LinkedIn](https://www.linkedin.com/in/viktor-jonsson-227006188/): Professional profile
+- [Email](mailto:jonsson.viktor@gmail.com): Contact
