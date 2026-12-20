@@ -171,7 +171,7 @@ a {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 3rem;
   align-items: center;
-  padding: 6rem 0 5rem;
+  padding: 2rem 0 3rem;
 }
 
 .hero__photo {
@@ -187,25 +187,59 @@ a {
   box-shadow: var(--shadow);
 }
 
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1.5rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: var(--color-success-bg);
-  color: var(--color-success);
-  font-weight: 600;
-  font-size: 0.9rem;
+.hero__portrait {
+  --speech-bubble-border: color-mix(in srgb, var(--color-muted) 35%, var(--color-surface));
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 22rem;
 }
 
-.hero__badge-dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--color-success);
-  animation: pulse 2s infinite;
+.hero__portrait .hero__photo {
+  width: 100%;
+}
+
+.hero__speech-bubble {
+  position: absolute;
+  right: -1rem;
+  bottom: 75%;
+  z-index: 1;
+  max-width: min(16rem, calc(100vw - 2rem));
+  width: max-content;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--speech-bubble-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.hero__speech-tail {
+  position: absolute;
+  left: calc(60% - 0.2rem);
+  bottom: calc(75% - 1.5rem);
+  z-index: 2;
+  width: 2.5rem;
+  height: 1.5rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero__speech-tail-fill {
+  fill: var(--color-surface);
+}
+
+.hero__speech-tail-outline {
+  fill: none;
+  stroke: var(--speech-bubble-border);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @keyframes pulse {
@@ -649,10 +683,15 @@ a {
   }
 
   /* Photo above the text on small screens */
-  .hero__photo {
+  .hero__portrait {
     order: -1;
     justify-self: start;
     max-width: 16rem;
+  }
+
+  .hero__speech-bubble {
+    right: -0.5rem;
+    max-width: min(16rem, calc(100% - 1rem));
   }
 
   .about {

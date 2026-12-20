@@ -1,15 +1,16 @@
+import { siteConfig } from '../config'
 import { useLanguage } from '../i18n/useLanguage'
 import { TechStack } from './TechStack'
 
 export function About() {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
 
   return (
     <section className="section" id="about">
       <h2 className="section__title">{t.about.title}</h2>
       <div className="about">
         <div className="about__text">
-          {t.about.paragraphs.map((paragraph) => (
+          {siteConfig.about.paragraphs[language].map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
           <a href="#cv" className="about__cv-link">

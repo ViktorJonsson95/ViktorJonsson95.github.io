@@ -16,7 +16,6 @@ const en = {
     role: 'Fullstack developer',
     tagline:
       'I build web apps, backends and small tools that make everyday work easier.',
-    availability: 'Looking for internship (LIA) and job opportunities',
     viewProjects: 'See my projects',
     contactMe: 'Get in touch',
     photoAlt:
@@ -24,9 +23,6 @@ const en = {
   },
   about: {
     title: 'About me',
-    paragraphs: [
-      "I'm a computer engineer, now studying to become a fullstack developer at Jensens Yrkeshögskola. Today I mostly build with React, TypeScript and Node.js, and I'm happiest in projects where software meets hardware.",
-    ],
     cvLink: 'See my CV',
     stackTitle: 'Tech I work with',
   },
@@ -72,7 +68,6 @@ const sv: Dictionary = {
     role: 'Fullstackutvecklare',
     tagline:
       'Jag bygger webbappar, backends och små verktyg som gör vardagen enklare.',
-    availability: 'Söker LIA-plats och jobb',
     viewProjects: 'Se mina projekt',
     contactMe: 'Kontakta mig',
     photoAlt:
@@ -80,9 +75,6 @@ const sv: Dictionary = {
   },
   about: {
     title: 'Om mig',
-    paragraphs: [
-      'Jag är högskoleingenjör i datateknik och läser nu till fullstackutvecklare på Jensens Yrkeshögskola. I dag bygger jag mest med React, TypeScript och Node.js, och jag trivs bäst i projekt där mjukvara möter hårdvara.',
-    ],
     cvLink: 'Se mitt CV',
     stackTitle: 'Tekniker jag jobbar med',
   },
